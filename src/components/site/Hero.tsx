@@ -56,7 +56,7 @@ const Hero = () => {
   };
 
   return (
-    <section id="top" className="relative bg-hero pt-28 pb-16 md:pt-36 md:pb-24 lg:pt-40 lg:pb-28 overflow-hidden">
+    <section id="top" className="relative bg-hero pt-36 pb-16 md:pt-44 md:pb-24 lg:pt-48 lg:pb-28 overflow-hidden">
       <div className="container relative">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div className="lg:col-span-6">

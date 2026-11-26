@@ -94,6 +94,12 @@
 
   html { scroll-behavior: smooth; }
 
+  /* Keep menu jump targets clear of the fixed banner + menu */
+  section[id] { scroll-margin-top: 8.5rem; }
+  @media (min-width: 1024px) {
+    section[id] { scroll-margin-top: 11.5rem; }
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;

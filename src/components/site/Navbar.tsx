@@ -3,6 +3,7 @@ import { Phone, Menu } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/sheet";
 import logoAsset from "@/assets/optimized/logo.webp.asset.json";
 import wordmarkAsset from "@/assets/optimized/wordmark.webp.asset.json";
+import AnnouncementBanner from "./AnnouncementBanner";
 
 const PHONE_DISPLAY = "540-45-TIRES";
 const PHONE_TEL = "5404584737"; // 540-458-4737
@@ -19,6 +20,7 @@ const Navbar = () => {
 
   return (
     <header className="fixed top-0 inset-x-0 z-40 bg-background/80 backdrop-blur-md border-b border-border/60">
+      <AnnouncementBanner />
       <div className="container flex h-20 lg:h-32 items-center justify-between">
         <a href="#top" className="flex items-center gap-2 shrink-0">
           <img
