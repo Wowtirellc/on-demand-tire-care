@@ -10,6 +10,7 @@ import FAQ from "@/components/site/FAQ";
 import Testimonials from "@/components/site/Testimonials";
 import { Contact, Footer } from "@/components/site/Contact";
 import StickyCTA from "@/components/site/StickyCTA";
+import LogoComparison from "@/components/site/LogoComparison";
 
 const Index = () => {
   const jsonLd = {
@@ -57,6 +58,7 @@ const Index = () => {
       <Navbar />
       <main>
         <Hero />
+        <LogoComparison />
         <Reveal direction="up">
           <Testimonials />
         </Reveal>
