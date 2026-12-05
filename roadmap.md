@@ -1,0 +1,2 @@
+- [ ] Remove mobile-service advertising and mobile-specific reviews in preview only.
+- [ ] Verify preview wording and unchanged public-site content.

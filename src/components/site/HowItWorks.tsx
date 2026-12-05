@@ -1,3 +1,4 @@
+import { usePreviewContent } from "@/lib/sitePreview";
 import { ClipboardList, CalendarCheck, Wrench } from "lucide-react";
 import RevealGroup from "@/components/site/RevealGroup";
 import Reveal from "./Reveal";
@@ -22,13 +23,15 @@ const steps = [
 ];
 
 const HowItWorks = () => {
+  const preview = usePreviewContent();
+  const displayedSteps = preview ? [steps[0], { ...steps[1], desc: "We confirm pricing and pick an appointment time that fits your day." }, { ...steps[2], title: "Expert tire care", desc: "We handle your tire and TPMS service with professional equipment and attention to detail." }] : steps;
   return (
     <section id="how" className="py-20 md:py-28 bg-background">
       <div className="container">
         <div className="max-w-2xl">
           <p className="text-sm font-medium text-primary uppercase tracking-wider">How it works</p>
           <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-balance">
-            Three simple steps. Zero shop waiting rooms.
+            {preview ? "Three simple steps to expert tire care." : "Three simple steps. Zero shop waiting rooms."}
 
           </h2>
         </div>
@@ -39,7 +42,7 @@ const HowItWorks = () => {
           direction="up"
           staggerDelay={150}
         >
-          {steps.map((step, i) => (
+          {displayedSteps.map((step, i) => (
             <div
               key={step.title}
               className="relative rounded-2xl border border-border bg-card p-7"

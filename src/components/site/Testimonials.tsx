@@ -1,3 +1,4 @@
+import { usePreviewContent } from "@/lib/sitePreview";
 import { useEffect, useMemo, useState } from "react";
 import { Star } from "lucide-react";
 
@@ -18,7 +19,10 @@ const shuffle = <T,>(arr: T[]) => {
 };
 
 const Testimonials = () => {
-  const order = useMemo(() => shuffle(items.map((_, i) => i)), []);
+  const preview = usePreviewContent();
+  // Retain original quotes verbatim; omit those describing at-home service in preview.
+  const displayedItems = useMemo(() => preview ? [items[1], items[3]] : items, [preview]);
+  const order = useMemo(() => shuffle(displayedItems.map((_, i) => i)), [displayedItems]);
   const [pos, setPos] = useState(0);
   const [visible, setVisible] = useState(true);
 
@@ -33,7 +37,7 @@ const Testimonials = () => {
     return () => clearInterval(interval);
   }, [order.length]);
 
-  const quote = items[order[pos]];
+  const quote = displayedItems[order[pos]];
 
   return (
     <section className="py-20 md:py-28 bg-background">
@@ -41,7 +45,7 @@ const Testimonials = () => {
         <div className="max-w-2xl mx-auto text-center">
           <p className="text-sm font-medium text-primary uppercase tracking-wider">Reviews</p>
           <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-balance">
-            People who skipped the tire shop.
+            {preview ? "What our customers say." : "People who skipped the tire shop."}
           </h2>
         </div>
         <div className="mt-12 max-w-3xl mx-auto">

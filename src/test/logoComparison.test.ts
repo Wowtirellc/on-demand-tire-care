@@ -16,6 +16,6 @@ describe("WOW Tire logo preview gate", () => {
   it("hides the proposed logo on the live domain", () => {
     expect(isPreviewHost("www.wowtires.com")).toBe(false);
     expect(isPreviewHost("wowtires.com")).toBe(false);
-    expect(isPreviewHost("on-demand-tire-care.lovable.app")).toBe(true);
+    expect(isPreviewHost("on-demand-tire-care.lovable.app")).toBe(false);
   });
 });

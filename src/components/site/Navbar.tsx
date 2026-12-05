@@ -1,3 +1,4 @@
+import { usePreviewContent } from "@/lib/sitePreview";
 import { useState } from "react";
 import { Phone, Menu } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/sheet";
@@ -16,6 +17,7 @@ const navLinks = [
 ];
 
 const Navbar = () => {
+  const preview = usePreviewContent();
   const [open, setOpen] = useState(false);
 
   return (
@@ -30,13 +32,13 @@ const Navbar = () => {
             height={440}
             className="h-12 w-12 lg:h-[7.5rem] lg:w-[7.5rem] object-contain"
           />
-          <img
+          {preview ? <span className="max-w-32 text-lg font-semibold leading-tight lg:text-2xl">Wheels on Wheels</span> : <img
             src={wordmarkAsset.url}
             alt="Wheels on Wheels - Mobile Tire Shop"
             width={640}
             height={312}
             className="h-14 w-14 lg:h-[8.625rem] lg:w-[8.625rem] object-contain"
-          />
+          />}
         </a>
 
         {/* Desktop nav — lg and up */}

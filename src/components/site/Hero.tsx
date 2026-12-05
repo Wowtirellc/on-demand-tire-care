@@ -1,3 +1,4 @@
+import { usePreviewContent } from "@/lib/sitePreview";
 import { Button } from "@/components/ui/button";
 import { Phone, MapPin, Clock, ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -8,7 +9,7 @@ import heroLiftAsset from "@/assets/optimized/hero-suv-lift.webp.asset.json";
 import heroPorscheAsset from "@/assets/optimized/hero-porsche-wheel.webp.asset.json";
 import { PHONE_DISPLAY, PHONE_TEL } from "./Navbar";
 
-const heroImages = [
+const originalHeroImages = [
   { src: heroOriginalAsset.url, alt: "Wheels on Wheels technician replacing a tire from a service trailer in a customer's driveway" },
   { src: heroTrailerAsset.url, alt: "Wheels on Wheels branded truck and mobile tire service trailer" },
   { src: heroInteriorAsset.url, alt: "Inside the mobile tire service trailer with professional tire changer and balancer" },
@@ -17,6 +18,10 @@ const heroImages = [
 ];
 
 const Hero = () => {
+  const preview = usePreviewContent();
+  const heroImages = preview
+    ? [{ src: heroPorscheAsset.url, alt: "Yokohama Geolandar tire mounted on a Porsche alloy wheel" }]
+    : originalHeroImages;
   const [current, setCurrent] = useState(0);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const touchStartX = useRef(0);
@@ -61,10 +66,10 @@ const Hero = () => {
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div className="lg:col-span-6">
             <h1 className="mt-6 text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-semibold leading-[1.05] text-balance">
-              Bringing Tire Service <span className="text-primary">to You.</span>
+              {preview ? <>Tire &amp; TPMS <span className="text-primary">Specialists.</span></> : <>Bringing Tire Service <span className="text-primary">to You.</span></>}
             </h1>
             <p className="mt-6 text-lg sm:text-xl text-muted-foreground max-w-xl leading-relaxed">
-              Professional tire replacement and TPMS sensor service at your home or workplace. Skip the tire shop we bring the tire service to you!
+              {preview ? "Professional tire replacement, mounting and balancing, and TPMS sensor service. Expert care, clear pricing, and convenient scheduling." : "Professional tire replacement and TPMS sensor service at your home or workplace. Skip the tire shop we bring the tire service to you!"}
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
@@ -83,7 +88,7 @@ const Hero = () => {
               <div className="flex items-start gap-3">
                 <MapPin className="h-5 w-5 text-secondary mt-0.5" />
                 <div>
-                  <dt className="text-xs uppercase tracking-wider text-muted-foreground">Service area</dt>
+                  <dt className="text-xs uppercase tracking-wider text-muted-foreground">{preview ? "Serving customers from" : "Service area"}</dt>
                   <dd className="text-sm font-medium">Augusta & Rockingham, VA</dd>
                 </div>
               </div>

@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { usePreviewContent } from "@/lib/sitePreview";
 import Reveal from "@/components/site/Reveal";
 import Navbar from "@/components/site/Navbar";
 import Hero from "@/components/site/Hero";
@@ -13,6 +15,31 @@ import StickyCTA from "@/components/site/StickyCTA";
 import LogoComparison from "@/components/site/LogoComparison";
 
 const Index = () => {
+  const preview = usePreviewContent();
+  useEffect(() => {
+    if (!preview) return;
+    const originalTitle = document.title;
+    document.title = "Wheels on Wheels - Tire & TPMS Specialists";
+    const updates = [
+      ["meta[name='description']", "Professional tire replacement, mounting and balancing, and TPMS sensor service for customers in Augusta and Rockingham County, VA."],
+      ["meta[property='og:title']", "Wheels on Wheels - Tire & TPMS Specialists"],
+      ["meta[property='og:description']", "Professional tire and TPMS service with clear pricing and convenient appointments."],
+      ["meta[name='twitter:title']", "Wheels on Wheels - Tire & TPMS Specialists"],
+      ["meta[name='twitter:description']", "Professional tire and TPMS service with clear pricing and convenient appointments."],
+    ];
+    const originals = updates.map(([selector, content]) => {
+      const element = document.querySelector(selector);
+      const original = element?.getAttribute("content");
+      if (content) element?.setAttribute("content", content);
+      return { element, original };
+    });
+    return () => {
+      document.title = originalTitle;
+      originals.forEach(({ element, original }) => {
+        if (original !== null && original !== undefined) element?.setAttribute("content", original);
+      });
+    };
+  }, [preview]);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "AutoRepair",
@@ -22,7 +49,7 @@ const Index = () => {
     image: "https://www.wowtires.com/og-image.jpg",
     logo: "https://www.wowtires.com/logo.png",
     description:
-      "Scheduled mobile tire replacement and TPMS sensor service. We come to your home or workplace in Augusta & Rockingham County, VA.",
+      preview ? "Professional tire replacement and TPMS sensor service for customers in Augusta & Rockingham County, VA." : "Scheduled mobile tire replacement and TPMS sensor service. We come to your home or workplace in Augusta & Rockingham County, VA.",
     telephone: "+1-540-458-4737",
     areaServed: [
       { "@type": "AdministrativeArea", name: "Augusta County, Virginia" },
@@ -42,9 +69,9 @@ const Index = () => {
     },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Mobile tire services",
+      name: preview ? "Tire services" : "Mobile tire services",
       itemListElement: [
-        "Mobile tire replacement",
+        preview ? "Tire replacement" : "Mobile tire replacement",
         "Tire mounting and balancing",
         "TPMS sensor replacement and programming",
         "Minor tire repairs",

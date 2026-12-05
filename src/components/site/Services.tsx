@@ -1,5 +1,6 @@
+import { usePreviewContent } from "@/lib/sitePreview";
 import RevealGroup from "@/components/site/RevealGroup";
-import { Gauge, Settings2, PackageCheck, Scale, Truck } from "lucide-react";
+import { Gauge, Wrench, Settings2, PackageCheck, Scale, Truck } from "lucide-react";
 import tpmsImageAsset from "@/assets/optimized/tpms-service.webp.asset.json";
 import tireIconAsset from "@/assets/optimized/icon-tire.webp.asset.json";
 import tpmsIconAsset from "@/assets/optimized/icon-tpms.webp.asset.json";
@@ -25,6 +26,10 @@ const services: Service[] = [
 ];
 
 const Services = () => {
+  const preview = usePreviewContent();
+  const displayedServices = preview
+    ? services.map((service, index) => index === 0 ? { icon: Wrench, title: "Tire replacement", desc: "New tires professionally installed for a confident, comfortable drive." } : service)
+    : services;
   return (
     <section id="services" className="py-20 md:py-28 bg-muted/30 border-y border-border">
       <div className="container">
@@ -32,13 +37,12 @@ const Services = () => {
           <div className="lg:col-span-7">
             <p className="text-sm font-medium text-primary uppercase tracking-wider">Services</p>
             <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-balance">
-              Everything a tire shop does - at your front door.
+              {preview ? "Tire care and TPMS expertise." : "Everything a tire shop does - at your front door."}
 
             </h2>
           </div>
           <p className="lg:col-span-5 text-muted-foreground leading-relaxed">
-            From new tire installs to TPMS sensor programming, we handle the full job on site so
-            you never have to sit in a waiting room.
+            {preview ? "From new tire installs to TPMS sensor programming, get professional service with straightforward quotes and attention to detail." : "From new tire installs to TPMS sensor programming, we handle the full job on site so you never have to sit in a waiting room."}
           </p>
         </div>
 
@@ -48,7 +52,7 @@ const Services = () => {
           direction="up"
           staggerDelay={100}
         >
-          {services.map((s) => (
+          {displayedServices.map((s) => (
             <article
               key={s.title}
               className="rounded-2xl border border-border bg-card p-6"

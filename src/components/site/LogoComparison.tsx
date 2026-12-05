@@ -1,22 +1,10 @@
-import { useEffect, useState } from "react";
+import { usePreviewContent } from "@/lib/sitePreview";
+export { isPreviewHost } from "@/lib/sitePreview";
 import originalLogo from "@/assets/logo-preview/wheels-on-wheels-logo-original.png.asset.json";
 import refinedLogo from "@/assets/logo-preview/wow-tire-logo-vertical-refined.png.asset.json";
 
-// The proposed WOW Tire logo is for stakeholder review only: it renders on
-// Lovable preview hosts and local development, never on the live domain.
-const PREVIEW_HOST_SUFFIXES = [".lovable.app", ".lovable.dev"];
-
-export const isPreviewHost = (hostname: string) =>
-  hostname === "localhost" ||
-  hostname === "127.0.0.1" ||
-  PREVIEW_HOST_SUFFIXES.some((suffix) => hostname.endsWith(suffix));
-
 const LogoComparison = () => {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    setVisible(isPreviewHost(window.location.hostname));
-  }, []);
+  const visible = usePreviewContent();
 
   if (!visible) return null;
 

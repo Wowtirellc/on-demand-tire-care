@@ -1,4 +1,5 @@
-import { Home, Clock, CalendarRange, ReceiptText, ShieldCheck } from "lucide-react";
+import { usePreviewContent } from "@/lib/sitePreview";
+import { Home, Wrench, Clock, CalendarRange, ReceiptText, ShieldCheck } from "lucide-react";
 import tpmsIconRedAsset from "@/assets/optimized/icon-tpms-red.webp.asset.json";
 import RevealGroup from "@/components/site/RevealGroup";
 
@@ -19,13 +20,15 @@ const reasons: Reason[] = [
 ];
 
 const WhyChooseUs = () => {
+  const preview = usePreviewContent();
+  const displayedReasons = preview ? reasons.map((reason, index) => index === 0 ? { icon: Wrench, title: "Tire specialists", desc: "Focused expertise in tire replacement, balancing, and TPMS service." } : index === 1 ? { icon: Clock, title: "Respect for your time", desc: "Clear appointment times and efficient, professional service." } : index === 5 ? { ...reason, desc: "Professional tire-changing, balancing, and sensor-programming equipment." } : reason) : reasons;
   return (
     <section id="why" className="py-20 md:py-28 bg-background">
       <div className="container">
         <div className="max-w-2xl">
           <p className="text-sm font-medium text-primary uppercase tracking-wider">Why choose us</p>
           <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-balance">
-            The convenience of mobile, the precision of a shop.
+            {preview ? "Professional care. Straightforward service." : "The convenience of mobile, the precision of a shop."}
           </h2>
         </div>
 
@@ -35,7 +38,7 @@ const WhyChooseUs = () => {
           direction="up"
           staggerDelay={100}
         >
-          {reasons.map((r) => (
+          {displayedReasons.map((r) => (
             <li key={r.title} className="flex gap-4">
               <div className="shrink-0 h-11 w-11 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
                 {r.image ? (

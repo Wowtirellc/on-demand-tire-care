@@ -1,3 +1,4 @@
+import { usePreviewContent } from "@/lib/sitePreview";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Reveal from "./Reveal";
 
@@ -37,6 +38,8 @@ const faqs = [
 ];
 
 const FAQ = () => {
+  const preview = usePreviewContent();
+  const displayedFaqs = preview ? faqs.map((faq, index) => index === 0 ? { ...faq, a: "No. We provide scheduled tire and TPMS service by appointment, not emergency roadside assistance." } : index === 4 ? { ...faq, q: "Who do you serve?", a: "Customers from Augusta and Rockingham County, Virginia." } : faq) : faqs;
   return (
     <section id="faq" className="py-20 md:py-28 bg-muted/30 border-y border-border">
       <div className="container max-w-4xl">
@@ -50,7 +53,7 @@ const FAQ = () => {
         </Reveal>
         <Reveal direction="up" delay={150}>
           <Accordion type="single" collapsible className="mt-12">
-            {faqs.map((f, i) => (
+            {displayedFaqs.map((f, i) => (
               <AccordionItem key={i} value={`item-${i}`} className="border-border">
                 <AccordionTrigger className="text-left text-base sm:text-lg font-semibold hover:no-underline hover:text-primary">
                   {f.q}
