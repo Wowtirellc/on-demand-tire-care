@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 // Public hosting domains must retain the existing site until rollout is approved.
 export const isPreviewHost = (hostname: string) =>

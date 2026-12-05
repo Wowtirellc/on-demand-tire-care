@@ -21,7 +21,7 @@ const reasons: Reason[] = [
 
 const WhyChooseUs = () => {
   const preview = usePreviewContent();
-  const displayedReasons = preview ? reasons.map((reason, index) => index === 0 ? { icon: Wrench, title: "Tire specialists", desc: "Focused expertise in tire replacement, balancing, and TPMS service." } : index === 1 ? { icon: Clock, title: "Respect for your time", desc: "Clear appointment times and efficient, professional service." } : index === 5 ? { ...reason, desc: "Professional tire-changing, balancing, and sensor-programming equipment." } : reason) : reasons;
+  const displayedReasons: Reason[] = preview ? reasons.map((reason, index) => index === 0 ? { icon: Wrench, title: "Tire specialists", desc: "Focused expertise in tire replacement, balancing, and TPMS service." } : index === 1 ? { icon: Clock, title: "Respect for your time", desc: "Clear appointment times and efficient, professional service." } : index === 5 ? { ...reason, desc: "Professional tire-changing, balancing, and sensor-programming equipment." } : reason) : reasons;
   return (
     <section id="why" className="py-20 md:py-28 bg-background">
       <div className="container">

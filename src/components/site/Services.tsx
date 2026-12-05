@@ -27,7 +27,7 @@ const services: Service[] = [
 
 const Services = () => {
   const preview = usePreviewContent();
-  const displayedServices = preview
+  const displayedServices: Service[] = preview
     ? services.map((service, index) => index === 0 ? { icon: Wrench, title: "Tire replacement", desc: "New tires professionally installed for a confident, comfortable drive." } : service)
     : services;
   return (
