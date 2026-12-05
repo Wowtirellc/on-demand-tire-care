@@ -1,7 +1,25 @@
+import { useEffect, useState } from "react";
 import originalLogo from "@/assets/logo-preview/wheels-on-wheels-logo-original.png.asset.json";
 import refinedLogo from "@/assets/logo-preview/wow-tire-logo-vertical-refined.png.asset.json";
 
+// The proposed WOW Tire logo is for stakeholder review only: it renders on
+// Lovable preview hosts and local development, never on the live domain.
+const PREVIEW_HOST_SUFFIXES = [".lovable.app", ".lovable.dev"];
+
+export const isPreviewHost = (hostname: string) =>
+  hostname === "localhost" ||
+  hostname === "127.0.0.1" ||
+  PREVIEW_HOST_SUFFIXES.some((suffix) => hostname.endsWith(suffix));
+
 const LogoComparison = () => {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    setVisible(isPreviewHost(window.location.hostname));
+  }, []);
+
+  if (!visible) return null;
+
   return (
     <section id="logo-preview" aria-labelledby="logo-preview-heading" className="border-y border-border bg-muted/30 py-12 md:py-16">
       <div className="container">
