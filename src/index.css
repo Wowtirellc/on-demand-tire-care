@@ -92,7 +92,11 @@
 @layer base {
   * { @apply border-border; }
 
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+    /* Slide-in reveals and a decorative glow can push past the viewport edge */
+    overflow-x: hidden;
+  }
 
   /* Keep menu jump targets clear of the fixed banner + menu */
   section[id] { scroll-margin-top: 8.5rem; }
