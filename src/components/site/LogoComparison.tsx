@@ -25,7 +25,7 @@ const LogoComparison = () => {
               <span className="text-muted-foreground">Wheels on Wheels</span>
             </figcaption>
             <div className="flex aspect-[4/5] items-center justify-center overflow-hidden p-4">
-              <img src={originalLogo.url} alt="Current vertical Wheels on Wheels Mobile Tire Shop logo" width={1080} height={1080} loading="lazy" className="h-full w-full object-contain" />
+              <img src={originalLogo.url} alt="Current vertical Wheels on Wheels logo" width={1080} height={1080} loading="lazy" className="h-full w-full object-contain" />
             </div>
           </figure>
           <figure className="min-w-0 rounded-lg border border-secondary/50 bg-background p-4 md:p-6">

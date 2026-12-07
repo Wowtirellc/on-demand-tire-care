@@ -39,7 +39,7 @@ const faqs = [
 
 const FAQ = () => {
   const preview = usePreviewContent();
-  const displayedFaqs = preview ? faqs.map((faq, index) => index === 0 ? { ...faq, a: "No. We provide scheduled tire and TPMS service by appointment, not emergency roadside assistance." } : index === 4 ? { ...faq, q: "Who do you serve?", a: "Customers from Augusta and Rockingham County, Virginia." } : faq) : faqs;
+  const displayedFaqs = preview ? faqs.map((faq, index) => index === 0 ? { ...faq, a: "No. We provide scheduled tire and TPMS service by appointment, not emergency roadside assistance." } : index === 3 ? { ...faq, a: "Most jobs take less than 2 hours. We'll give you a clear time estimate when we confirm your appointment." } : index === 4 ? { ...faq, q: "Who do you serve?", a: "Customers from Augusta and Rockingham County, Virginia." } : faq) : faqs;
   return (
     <section id="faq" className="py-20 md:py-28 bg-muted/30 border-y border-border">
       <div className="container max-w-4xl">
